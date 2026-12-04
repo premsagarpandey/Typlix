@@ -290,21 +290,55 @@ html.light body {
   animation: caretBlink 1s ease-in-out infinite;
 }
 
-/* Sleek, jitter-free target character focus animation (pure GPU opacity, 0 repaint) */
+/* Sleek, jitter-free target character zoom & bounce animation (120 FPS GPU transform + opacity) */
+@keyframes targetCharPopBounce {
+  0% {
+    -webkit-transform: translate3d(0, 0, 0) scale3d(0.92, 0.92, 1);
+    transform: translate3d(0, 0, 0) scale3d(0.92, 0.92, 1);
+    opacity: 0.85;
+  }
+  45% {
+    -webkit-transform: translate3d(0, -2.5px, 0) scale3d(1.2, 1.2, 1);
+    transform: translate3d(0, -2.5px, 0) scale3d(1.2, 1.2, 1);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: translate3d(0, -1px, 0) scale3d(1.14, 1.14, 1);
+    transform: translate3d(0, -1px, 0) scale3d(1.14, 1.14, 1);
+    opacity: 1;
+  }
+}
+
 @keyframes targetCharApplePulse {
   0%, 100% {
+    -webkit-transform: translate3d(0, -1px, 0) scale3d(1.14, 1.14, 1);
+    transform: translate3d(0, -1px, 0) scale3d(1.14, 1.14, 1);
     opacity: 1;
   }
   50% {
-    opacity: 0.65;
+    -webkit-transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1);
+    transform: translate3d(0, 0, 0) scale3d(1.03, 1.03, 1);
+    opacity: 0.78;
   }
 }
 
 .animate-target-char {
   display: inline-block !important;
-  animation: targetCharApplePulse 0.9s ease-in-out infinite !important;
+  line-height: 1.25 !important;
+  vertical-align: baseline !important;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  -webkit-animation:
+    targetCharPopBounce 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    targetCharApplePulse 0.9s ease-in-out 0.16s infinite !important;
+  animation:
+    targetCharPopBounce 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    targetCharApplePulse 0.9s ease-in-out 0.16s infinite !important;
+  -webkit-transform-origin: center center !important;
   transform-origin: center center !important;
-  will-change: opacity !important;
+  -webkit-backface-visibility: hidden !important;
+  backface-visibility: hidden !important;
+  will-change: transform, opacity !important;
 }
 
 /* ═══════════════════ Volume Slider ═══════════════════ */

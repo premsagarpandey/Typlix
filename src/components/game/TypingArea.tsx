@@ -151,9 +151,16 @@ function TypingAreaComponent({
 
   // Container width & responsive font size for line computation
   const [containerWidth, setContainerWidth] = useState(0);
+  const [isCompactHeight, setIsCompactHeight] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 768 && window.innerHeight <= 740;
+    }
+    return false;
+  });
   const [fontSize, setFontSize] = useState(() => {
     if (typeof window !== 'undefined') {
       if (window.innerWidth > window.innerHeight && window.innerHeight <= 550) return 20;
+      if (window.innerWidth >= 768 && window.innerHeight <= 740) return 24;
       if (window.innerWidth >= 1024) return 30;
       if (window.innerWidth >= 640) return 26;
       if (window.innerWidth >= 400) return 18;
@@ -162,33 +169,40 @@ function TypingAreaComponent({
     return 26;
   });
 
-  // Measure container width and responsive font size on mount & resize
+  // Measure container width and responsive font size on mount, resize, & font load
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    let mounted = true;
 
     const measure = () => {
+      if (!mounted) return;
       const style = getComputedStyle(el);
       const paddingLeft = parseFloat(style.paddingLeft) || 0;
       const paddingRight = parseFloat(style.paddingRight) || 0;
       setContainerWidth(el.clientWidth - paddingLeft - paddingRight);
       const isLandscape = window.innerWidth > window.innerHeight && window.innerHeight <= 550;
+      const compactDesktop = !isLandscape && window.innerWidth >= 768 && window.innerHeight <= 740;
+      setIsCompactHeight(compactDesktop);
       setFontSize(
         isLandscape ? 20
-          : window.innerWidth >= 1024 ? 30
-            : window.innerWidth >= 640 ? 26
-              : window.innerWidth >= 400 ? 18
-                : 16
+          : compactDesktop ? 24
+            : window.innerWidth >= 1024 ? 30
+              : window.innerWidth >= 640 ? 26
+                : window.innerWidth >= 400 ? 18
+                  : 16
       );
     };
 
     measure();
+    document.fonts?.ready?.then(measure).catch(() => {});
 
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     window.addEventListener('resize', measure);
     window.addEventListener('orientationchange', measure);
     return () => {
+      mounted = false;
       ro.disconnect();
       window.removeEventListener('resize', measure);
       window.removeEventListener('orientationchange', measure);
@@ -661,10 +675,10 @@ function TypingAreaComponent({
         ref={containerRef}
         role="region"
         aria-label="Touch typing practice area"
-        className={`typing-area-container relative ${isLandscapePhone ? 'p-3 sm:p-4' : 'p-5 sm:p-7'} rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 font-mono select-none transition-colors duration-150 bg-white/95 dark:bg-neutral-900/70 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_30px_-4px_rgba(0,0,0,0.3)] backdrop-blur-md cursor-text ${isShaking ? 'animate-shake' : ''
+        className={`typing-area-container relative ${isLandscapePhone ? 'p-3 sm:p-4' : isCompactHeight ? 'p-3.5 sm:p-4' : 'p-5 sm:p-7'} rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 font-mono select-none transition-colors duration-150 bg-white dark:bg-neutral-900/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_30px_-4px_rgba(0,0,0,0.3)] cursor-text ${isShaking ? 'animate-shake' : ''
           } ${isMobile && !isInputFocused && status === 'idle' && typedText.length === 0 ? 'mobile-tap-cue' : ''}`}
         style={{
-          height: `${lineHeightPx * VISIBLE_LINES + (isLandscapePhone ? 32 : fontSize >= 28 ? 52 : 44)}px`,
+          height: `${lineHeightPx * VISIBLE_LINES + (isLandscapePhone ? 32 : isCompactHeight ? 32 : fontSize >= 28 ? 52 : 44)}px`,
           overflow: 'hidden',
           fontSize: `${fontSize}px`,
         }}
@@ -738,8 +752,11 @@ function TypingAreaComponent({
         <div
           className="typing-lines-track pointer-events-none select-none"
           style={{
-            transform: `translateY(-${scrollLineIndex * lineHeightPx}px)`,
+            transform: `translate3d(0, -${scrollLineIndex * lineHeightPx}px, 0)`,
+            WebkitTransform: `translate3d(0, -${scrollLineIndex * lineHeightPx}px, 0)`,
             transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+            WebkitBackfaceVisibility: 'hidden',
+            backfaceVisibility: 'hidden',
             willChange: 'transform',
           }}
         >
@@ -765,7 +782,6 @@ function TypingAreaComponent({
                           ? 0.5
                           : 0.25,
                   transition: 'opacity 0.28s ease',
-                  filter: distFromActive < 0 ? 'blur(2px)' : 'none',
                 }}
               >
                 {isOutOfWindow ? (
@@ -800,7 +816,7 @@ function TypingAreaComponent({
                           }
 
                           return (
-                            <span key={index} className="relative inline-block">
+                            <span key={index} className={`relative inline-block ${isCurrent ? 'z-10' : ''}`}>
                               <span
                                 className={`${isError
                                   ? isSpace
@@ -811,7 +827,7 @@ function TypingAreaComponent({
                                     : isCurrent
                                       ? isSpace
                                         ? 'inline-block animate-target-char font-extrabold text-neutral-950 dark:text-white bg-neutral-300/80 dark:bg-neutral-700/90 rounded-[3px] px-1 border-b-2 border-neutral-900 dark:border-neutral-100 shadow-2xs'
-                                        : 'inline-block animate-target-char font-extrabold text-neutral-950 dark:text-white bg-neutral-200/95 dark:bg-neutral-750/90 rounded-[3px] px-0.5 shadow-2xs'
+                                        : 'inline-block animate-target-char font-extrabold text-neutral-950 dark:text-white bg-neutral-200/95 dark:bg-neutral-700/90 rounded-[3px] px-0.5 shadow-2xs'
                                       : isSpace && !isTyped
                                         ? 'opacity-35 font-semibold text-neutral-400 dark:text-neutral-500'
                                         : isCurrentWord

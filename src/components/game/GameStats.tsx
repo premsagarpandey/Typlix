@@ -67,9 +67,9 @@ function GameStatsComponent({
   const isLesson = mode === 'lesson';
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between items-start gap-2 sm:gap-3 py-1 px-0.5 text-xs sm:text-sm select-none w-full">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap sm:items-center justify-between items-start gap-2 sm:gap-2.5 py-1 px-0.5 text-xs sm:text-sm select-none w-full">
       {/* ─── LEFT: Level Number + Name OR Timed Mode (with Punctuation & Numbers) OR Quotes OR Custom ─── */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 max-w-full overflow-hidden">
+      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full overflow-hidden">
         {isLesson ? (
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {onPrevLevel && (

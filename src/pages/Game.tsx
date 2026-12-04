@@ -505,46 +505,48 @@ export default function Game() {
         </div>
 
         {/* Large Typing Area Container */}
-        <div className="flex-1 min-h-0 flex flex-col justify-center">
-          <TypingArea
-            targetText={targetText}
-            typedText={typedText}
-            status={status}
-            shakeTrigger={shakeTrigger}
-            onInput={handleInput}
-            onQuickRestart={handleRetry}
-          />
+        <div className="flex-1 min-h-0 flex flex-col overflow-y-auto no-scrollbar py-0.5">
+          <div className="my-auto w-full">
+            <TypingArea
+              targetText={targetText}
+              typedText={typedText}
+              status={status}
+              shakeTrigger={shakeTrigger}
+              onInput={handleInput}
+              onQuickRestart={handleRetry}
+            />
 
-          {/* Quote attribution */}
-          {mode === 'quotes' && currentQuoteInfo.author && (
-            <div className="w-full text-center mt-1.5 animate-fade-in">
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">
-                — {currentQuoteInfo.author}
-                {currentQuoteInfo.source && (
-                  <span className="text-neutral-600 dark:text-neutral-400">
-                    , {currentQuoteInfo.source}
-                  </span>
-                )}
-              </p>
-            </div>
-          )}
+            {/* Quote attribution */}
+            {mode === 'quotes' && currentQuoteInfo.author && (
+              <div className="w-full text-center mt-1.5 animate-fade-in">
+                <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">
+                  — {currentQuoteInfo.author}
+                  {currentQuoteInfo.source && (
+                    <span className="text-neutral-600 dark:text-neutral-400">
+                      , {currentQuoteInfo.source}
+                    </span>
+                  )}
+                </p>
+              </div>
+            )}
 
-          {/* Code snippet info */}
-          {mode === 'code' && currentSnippetInfo.language && (
-            <div className="w-full flex items-center justify-center gap-2 mt-1.5 animate-fade-in">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 font-mono">
-                {currentSnippetInfo.language}
-              </span>
-              <span className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
-                {currentSnippetInfo.title}
-              </span>
-            </div>
-          )}
+            {/* Code snippet info */}
+            {mode === 'code' && currentSnippetInfo.language && (
+              <div className="w-full flex items-center justify-center gap-2 mt-1.5 animate-fade-in">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 font-mono">
+                  {currentSnippetInfo.language}
+                </span>
+                <span className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
+                  {currentSnippetInfo.title}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Virtual Keyboard (Strictly desktop/laptop only; hidden on mobile) */}
         {!isMobile && (
-          <div className="hidden sm:block w-full shrink-0 pb-5 sm:pb-7 md:pb-8">
+          <div className="hidden sm:block w-full shrink-0 pb-2 sm:pb-3 md:pb-4">
             {showVirtualKeyboard ? (
               <div className="shrink-0 animate-fade-in w-full">
                 <VirtualKeyboard

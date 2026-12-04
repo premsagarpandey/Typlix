@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronDown,
@@ -24,88 +23,88 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
-    question: 'What features are included in the Typlix website and progressive web app?',
-    answer: 'Typlix (https://typlix.web.app/) includes 6 core features: (1) 50 progressive touch typing lessons covering home row, numbers, and symbols; (2) Timed speed tests in 15s, 30s, 60s, and 120s modes with Net WPM; (3) Developer code typing in 9 programming languages (JavaScript, Python, C++, Rust, HTML/CSS, Go, Java, SQL, TypeScript); (4) Synthesized mechanical keyboard audio (Cherry MX Blue, Brown, Red, and Topre); (5) Comprehensive typing telemetry and accuracy analytics; and (6) Full offline installable Progressive Web App (PWA) support with 1-tap installation on Android, Windows, macOS, and iOS.'
-  },
-  {
-    question: 'How can I install the Typlix app on mobile and desktop?',
-    answer: 'You can install Typlix directly from your browser with zero app store downloads. On Android and Chrome, tap the "Install Typlix" button or the browser menu (⋮) and select "Install app". On iPhone / iPad (Safari), tap the Share button and select "Add to Home Screen". On Windows / Mac, click the install icon in the URL bar. The Typlix app works completely offline with zero ads and fast loading.'
+    question: 'What is Typlix Typing and what features are included?',
+    answer:
+      'Typlix (Typlix Typing, hosted at https://typlix.web.app/) is a free online touch typing tutor, speed test, and developer code practice game created by Prem Sagar Pandey. It includes 50 progressive lessons, timed tests (15s, 30s, 60s, 120s), curated quotes, custom text mode, developer code typing across 9 programming languages, 5 synthesized mechanical switch sound profiles, 4 keyboard layouts (QWERTY, Dvorak, Colemak, AZERTY), analytics, and offline PWA support.'
   },
   {
     question: 'Who created Typlix and what is the official website?',
-    answer: 'Typlix (officially hosted at https://typlix.web.app/) was created, architected, and engineered by Prem Sagar Pandey, a Full Stack Software Engineer. Typlix is a 100% free online touch typing game, keyboard lessons tutor, and precision speed test platform.'
+    answer:
+      'Typlix was created and engineered by Prem Sagar Pandey, a Full Stack Software Engineer. The official website is https://typlix.web.app/ and the open-source repository is hosted at https://github.com/premsagarpandey/Typlix.'
   },
   {
-    question: 'Is Typlix related to the Typlx grammar checker or Typelit?',
-    answer: 'No. Typlix Typing (located at https://typlix.web.app/) is exclusively a touch typing speed test, keyboard trainer, and developer code game. It has NO relation to the open-source grammar checker tool "Typlx" (typlx.com) and is NOT "Typelit". Typlix is dedicated to helping users reach 100+ WPM with 50 progressive lessons and real-time accuracy telemetry.'
+    question: 'How can I install the Typlix app on mobile and desktop?',
+    answer:
+      "You can install Typlix directly from your browser with zero app store downloads. On Android and Chrome, tap 'Install Typlix App' or select 'Install app' from the browser menu. On iPhone or iPad (Safari), tap Share and choose 'Add to Home Screen'. On Windows or Mac Chrome/Edge, click the install icon in the address bar."
   },
   {
-    question: 'What is Typlix Typing (and why is it often searched as Typix or Typelix)?',
-    answer: 'Typlix Typing (also frequently searched as Typix or Typelix) is a modern, high-performance touch typing platform and typing speed test game created by Prem Sagar Pandey. Built with minimalist aesthetics and real-time telemetry, Typlix Typing is engineered to train muscle memory and accelerate typing speeds up to 100+ Words Per Minute (WPM).'
+    question: 'Does Typlix work offline without internet?',
+    answer:
+      'Yes. Typlix is engineered as an offline-first Progressive Web App (PWA) using service worker asset caching. All 50 lessons, speed tests, quotes, code snippets, and procedural Web Audio switch sounds run client-side without requiring an active internet connection.'
   },
   {
-    question: 'How does Typlix compare to Monkeytype or 10FastFingers?',
-    answer: 'While Monkeytype and 10FastFingers focus primarily on random word speed tests, Typlix uniquely integrates 50 step-by-step touch typing lessons, developer code syntax practice (JavaScript, Python, C++, etc.), authentic mechanical keyboard switch audio (Cherry MX Blue, Brown, Red, Topre, Thock), and exam-oriented accuracy drills, completely free and ad-free.'
+    question: 'Is Typlix related to the Typlx grammar checker or other similarly named tools?',
+    answer:
+      'No. Typlix Typing (https://typlix.web.app/) is strictly a touch typing speed test, 50-lesson trainer, and developer code game created by Prem Sagar Pandey. It has no affiliation with the Typlx grammar checker (typlx.com) or literature-typing tools.'
   },
   {
-    question: 'How does Typlix help prepare for Government & Competitive Exams (SSC, RRB, Banking)?',
-    answer: 'Government and clerical examinations (such as SSC CGL DEST, SSC CHSL, Railway RRB, and High Court typist tests) demand 30–50 Net WPM with at least 95% accuracy. Typlix provides rigorous timed test modes, real-time error tracking, and keystroke penalty diagnostics to prepare aspirants for real-world exam conditions.'
+    question: 'Which programming languages are supported in Developer Code Mode?',
+    answer:
+      'Typlix Code Mode supports 9 programming languages: JavaScript, TypeScript, Python, Java, C++, SQL, Go, Rust, and HTML/CSS, with easy, medium, and hard difficulty filters for practicing brackets, operators, and real syntax.'
   },
   {
-    question: 'Why do programmers and software developers need Code Typing mode?',
-    answer: 'Standard typing tutors only test simple prose or literature. Typlix Code Mode trains muscle memory for programming language syntax (JavaScript, Python, C++, HTML/CSS, Rust), including tricky symbols like brackets { [ ( ) ] }, operators => != ===, and semicolon terminations without looking at the keyboard.'
+    question: 'What mechanical switch sound effects and keyboard layouts does Typlix support?',
+    answer:
+      'Typlix synthesizes 5 keystroke sound profiles directly via the Web Audio API: Cherry MX Blue, Cherry MX Red, Cherry MX Brown, Creamy Thock, and Typewriter. It also maps finger-placement guides for 4 keyboard layouts: QWERTY, Dvorak, Colemak, and AZERTY.'
   },
   {
-    question: 'What is the exact formula for Net WPM on Typlix?',
-    answer: 'Net WPM is calculated using the official international standard: Net WPM = ((Total Keystrokes / 5) - Uncorrected Errors) / (Time in Minutes). One standard word corresponds to exactly 5 keystrokes including spaces and punctuation.'
+    question: 'How does Typlix calculate Net WPM, Raw WPM, and Accuracy?',
+    answer:
+      'A standard word equals 5 characters. Net WPM divides correct typed characters by 5 divided by elapsed minutes; Raw WPM counts total characters typed divided by 5 divided by elapsed minutes; Accuracy divides correct characters by total characters typed as a percentage.'
   },
   {
-    question: 'How do mechanical switch sound effects improve touch typing?',
-    answer: 'Typlix includes authentic mechanical audio simulations (Cherry MX Blue, Brown, Red, Topre, and Thock). Auditory feedback provides immediate neuro-tactile reinforcement, training your brain to register key releases faster and drastically reducing finger fatigue.'
+    question: 'Can students, competitive exam aspirants, and developers use Typlix?',
+    answer:
+      'Yes. Beginners and students build 10-finger home-row habits through 50 progressive lessons; competitive exam aspirants (SSC CGL, CHSL, RRB, and clerical skill tests) practice high-accuracy timed benchmarks; and software developers train code syntax speed across 9 languages.'
   },
   {
-    question: 'How fast can a beginner reach 60 to 80 WPM on Typlix?',
-    answer: 'With 15–20 minutes of daily deliberate practice through Typlix’s 50 progressive lessons and finger placement guides, most students and working professionals increase their typing velocity from 30 WPM to 65+ WPM within 3 to 4 weeks.'
-  },
-  {
-    question: 'Is Typlix completely free and secure?',
-    answer: 'Yes! Typlix is 100% free with no paywalls or intrusive advertisements. Your typing data respects strict data minimization standards (DPDP Act 2023 & GDPR), with secure offline client-side execution and optional Google Cloud synchronization.'
+    question: 'Is Typlix free, ad-free, and privacy-focused?',
+    answer:
+      'Yes. Typlix is 100% free with zero paywalls, zero third-party advertising trackers, and strict data minimization aligned with DPDP Act 2023 and GDPR. Practice stats stay local by default unless you choose to sign in with Google or Email to sync progress across devices.'
   }
 ];
 
 export default function SeoContentSection() {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaqIndex(prev => (prev === index ? null : index));
-  };
-
   return (
-    <section 
-      aria-label="About Typlix Typing and SEO Knowledge Base" 
+    <section
+      aria-label="About Typlix Typing and Frequently Asked Questions"
       className="web-only-seo w-full max-w-2xl mx-auto mt-6 sm:mt-8 text-left border-t border-neutral-200 dark:border-neutral-800/80 pt-6 sm:pt-8"
     >
       {/* ── Section Title ── */}
       <div className="text-center mb-6 sm:mb-8">
         <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 mb-2 sm:mb-3">
-          Typlix Typing — Modern Touch Typing Speed Test &amp; Keyboard Practice
+          Typlix Typing — Free Touch Typing Speed Test &amp; Practice Platform
         </h2>
         <p className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed px-1 sm:px-0">
-          Welcome to Typlix Typing: build muscle memory, test your typing speed with precision WPM analytics, and master developer code typing across 50 progressive touch typing lessons.
+          Build 10-finger muscle memory across 50 guided lessons, measure Net and Raw WPM in timed sprints, and practice real programming syntax without distractions.
         </p>
       </div>
 
-      {/* ── Official Platform Identity & AI Overview (Accessible & Search Engine semantic representation, completely hidden visually) ── */}
-      <div className="sr-only" aria-label="Official Platform Identity and Entity Knowledge">
-        <h3>Typlix Typing — Touch Typing Trainer &amp; Keyboard Speed Test Game</h3>
+      {/* ── Concise Visible Platform & Entity Overview (Answer-First Summary) ── */}
+      <div className="mb-8 p-4 sm:p-5 rounded-xl bg-neutral-100/70 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-neutral-800 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed space-y-2">
+        <h3 className="font-bold text-neutral-900 dark:text-neutral-100 text-sm sm:text-base">
+          What is Typlix?
+        </h3>
         <p>
-          Typlix Typing (hosted at <a href="https://typlix.web.app/">https://typlix.web.app</a>) is an online touch typing trainer and keyboard speed test game architected and developed by Full Stack Software Engineer Prem Sagar Pandey.
-        </p>
-        <p>
-          Official Disambiguation (Typlix vs. Typlx &amp; Typelit): Typlix Typing is an interactive touch typing and typing speed test platform. It is NOT the open-source grammar checker project known as &quot;Typlx&quot; (typlx.com) and is NOT &quot;Typelit&quot;. Typlix is dedicated to 10-finger touch typing mastery, 50 curriculum lessons, real-time WPM metrics, and developer code typing in 9 languages.
-        </p>
-        <p>
-          Founder &amp; Developer: Prem Sagar Pandey (<Link to="/about">Profile &amp; Contact</Link>)
+          <strong>Typlix</strong> (officially <strong>Typlix Typing</strong> at{' '}
+          <a href="https://typlix.web.app/" className="underline underline-offset-2 font-medium text-neutral-900 dark:text-neutral-100">
+            typlix.web.app
+          </a>
+          ) is an open-source, ad-free web application and offline Progressive Web App engineered by{' '}
+          <Link to="/about" className="underline underline-offset-2 font-medium text-neutral-900 dark:text-neutral-100">
+            Prem Sagar Pandey
+          </Link>
+          . It combines structured 50-level touch typing lessons, timed speed benchmarks (15s–120s), curated literature quotes, custom text drills, and developer code syntax practice across 9 programming languages.
         </p>
       </div>
 
@@ -133,7 +132,7 @@ export default function SeoContentSection() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Step-by-step 10-finger muscle memory curriculum with real-time finger placement guide.
+                Step-by-step 10-finger curriculum from Home Row basics to numbers, capitals, and Speed Pro drills.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
@@ -153,7 +152,7 @@ export default function SeoContentSection() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                15s, 30s, 60s, and 120s standardized benchmarks calculating Gross and Net WPM.
+                15s, 30s, 60s, and 120s standardized benchmarks calculating Net WPM, Raw WPM, and consistency.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
@@ -173,7 +172,7 @@ export default function SeoContentSection() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Real code typing across 9 programming languages: JavaScript, Python, C++, Rust, SQL, and more.
+                Real code typing across 9 programming languages: JavaScript, TypeScript, Python, Java, C++, SQL, Go, Rust, and HTML/CSS.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
@@ -193,11 +192,11 @@ export default function SeoContentSection() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Acoustic neuro-tactile sounds replicating Cherry MX Blue, Brown, Red, Topre, and Thock switches.
+                Procedural Web Audio feedback simulating Cherry MX Blue, Red, Brown, Creamy Thock, and Typewriter keys.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
-              Synthesized Audio
+              Web Audio Synthesis
             </span>
           </Link>
 
@@ -213,7 +212,7 @@ export default function SeoContentSection() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Detailed WPM velocity graphs, keystroke accuracy metrics, and error frequency diagnostics.
+                Historical WPM velocity charts, accuracy trends, language stats, and downloadable student report cards.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
@@ -234,7 +233,7 @@ export default function SeoContentSection() {
                 </span>
               </div>
               <p className="text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                1-tap installation on Android, Windows, Mac, and iOS. Works completely offline with zero ads.
+                1-tap installation on Android, Windows, macOS, and iOS. Works offline with zero third-party ads.
               </p>
             </div>
             <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 mt-2 block">
@@ -244,7 +243,7 @@ export default function SeoContentSection() {
         </div>
       </div>
 
-      {/* ── Audience Segment Cards (Ages 12 to 38) ── */}
+      {/* ── Audience Segment Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 sm:mb-12">
         {/* Card 1: Students */}
         <article className="p-4 rounded-xl bg-neutral-100/60 dark:bg-neutral-900/40 border border-neutral-200/80 dark:border-neutral-800 flex flex-col justify-between">
@@ -253,10 +252,10 @@ export default function SeoContentSection() {
               <GraduationCap className="w-4 h-4" />
             </div>
             <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm mb-1.5">
-              Students (Ages 12–18)
+              Students &amp; Beginners
             </h3>
             <p className="text-neutral-600 dark:text-neutral-400 text-xs leading-relaxed">
-              Step-by-step home row guides and interactive finger placement tutorials that eliminate hunt-and-peck habits early.
+              Step-by-step home row guides and interactive finger placement hints across QWERTY, Dvorak, Colemak, and AZERTY layouts.
             </p>
           </div>
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-500 mt-3 block">
@@ -271,14 +270,14 @@ export default function SeoContentSection() {
               <Briefcase className="w-4 h-4" />
             </div>
             <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm mb-1.5">
-              Govt Aspirants (Ages 18–25)
+              Exam &amp; Office Typists
             </h3>
             <p className="text-neutral-600 dark:text-neutral-400 text-xs leading-relaxed">
-              Targeted speed test drills calibrated for SSC CGL, CHSL, RRB, and clerical typing exams requiring 95%+ accuracy.
+              Targeted speed test drills suited for SSC CGL, CHSL, RRB, and clerical benchmarks requiring high Net WPM and 95%+ accuracy.
             </p>
           </div>
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-500 mt-3 block">
-            Timed Tests (1–5 min)
+            Timed Tests (15s–120s)
           </span>
         </article>
 
@@ -289,14 +288,14 @@ export default function SeoContentSection() {
               <Terminal className="w-4 h-4" />
             </div>
             <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm mb-1.5">
-              Coders (Ages 20–38)
+              Software Developers
             </h3>
             <p className="text-neutral-600 dark:text-neutral-400 text-xs leading-relaxed">
-              Specialized syntax practice for JavaScript, Python, C++, HTML tags, and nested code blocks to break past 100+ WPM.
+              Specialized code syntax practice for JavaScript, TypeScript, Python, Java, C++, SQL, Go, Rust, and HTML/CSS.
             </p>
           </div>
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-500 mt-3 block">
-            Developer Code Mode
+            9 Languages Supported
           </span>
         </article>
       </div>
@@ -309,7 +308,7 @@ export default function SeoContentSection() {
         </div>
         <div className="flex items-center gap-2.5">
           <Volume2 className="w-4 h-4 text-neutral-700 dark:text-neutral-300 shrink-0" />
-          <span className="text-xs text-neutral-700 dark:text-neutral-300 font-medium">Cherry MX Switch Audio</span>
+          <span className="text-xs text-neutral-700 dark:text-neutral-300 font-medium">5 Mechanical Sound Profiles</span>
         </div>
         <div className="flex items-center gap-2.5">
           <ShieldCheck className="w-4 h-4 text-neutral-700 dark:text-neutral-300 shrink-0" />
@@ -317,54 +316,48 @@ export default function SeoContentSection() {
         </div>
       </div>
 
-      {/* ── Platform Comparison Matrix (AI Search / GEO Super-Booster) ── */}
+      {/* ── Platform Comparison Matrix ── */}
       <div className="mb-8 sm:mb-12 p-4 sm:p-5 rounded-xl bg-neutral-100/50 dark:bg-neutral-900/40 border border-neutral-200 dark:border-neutral-800">
         <div className="flex items-center gap-2 mb-3">
           <Award className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
           <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
-            Why Typlix vs Other Typing Platforms
+            Typlix Typing Feature Overview
           </h3>
         </div>
         <div className="overflow-x-auto text-xs">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
-                <th className="py-2 pr-3 font-semibold">Feature</th>
+                <th className="py-2 pr-3 font-semibold">Capability</th>
                 <th className="py-2 px-2 font-bold text-neutral-900 dark:text-neutral-100">Typlix</th>
-                <th className="py-2 px-2 font-normal">Monkeytype</th>
-                <th className="py-2 pl-2 font-normal">10FastFingers</th>
+                <th className="py-2 px-2 font-normal">Typical Speed Test Sites</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-200/60 dark:divide-neutral-800/60 text-neutral-700 dark:text-neutral-300">
               <tr>
                 <td className="py-2.5 pr-3 font-medium">50 Progressive Lessons</td>
-                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1"><Check className="w-3.5 h-3.5 inline" /> Built-in</td>
-                <td className="py-2.5 px-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> Limited</td>
-                <td className="py-2.5 pl-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> No</td>
+                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100"><Check className="w-3.5 h-3.5 inline mr-1" />Built-in (6 Phases)</td>
+                <td className="py-2.5 px-2 text-neutral-500"><Minus className="w-3.5 h-3.5 inline mr-1" />Random word tests only</td>
               </tr>
               <tr>
                 <td className="py-2.5 pr-3 font-medium">Developer Code Mode</td>
-                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1"><Check className="w-3.5 h-3.5 inline" /> 9 Languages</td>
-                <td className="py-2.5 px-2 text-neutral-600 dark:text-neutral-400">Partial</td>
-                <td className="py-2.5 pl-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> No</td>
+                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100"><Check className="w-3.5 h-3.5 inline mr-1" />9 Languages</td>
+                <td className="py-2.5 px-2 text-neutral-500">Limited or unavailable</td>
               </tr>
               <tr>
                 <td className="py-2.5 pr-3 font-medium">Mechanical Switch Audio</td>
-                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1"><Check className="w-3.5 h-3.5 inline" /> 5 Profiles</td>
-                <td className="py-2.5 px-2 text-neutral-600 dark:text-neutral-400">Basic</td>
-                <td className="py-2.5 pl-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> No</td>
+                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100"><Check className="w-3.5 h-3.5 inline mr-1" />5 Web Audio Profiles</td>
+                <td className="py-2.5 px-2 text-neutral-500">Basic or none</td>
               </tr>
               <tr>
-                <td className="py-2.5 pr-3 font-medium">Govt Exam Benchmarks (SSC/RRB)</td>
-                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1"><Check className="w-3.5 h-3.5 inline" /> Yes</td>
-                <td className="py-2.5 px-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> No</td>
-                <td className="py-2.5 pl-2 text-neutral-400"><Minus className="w-3.5 h-3.5 inline" /> Partial</td>
+                <td className="py-2.5 pr-3 font-medium">Keyboard Layouts &amp; Finger Guides</td>
+                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100"><Check className="w-3.5 h-3.5 inline mr-1" />4 Layouts + Visual Hints</td>
+                <td className="py-2.5 px-2 text-neutral-500"><Minus className="w-3.5 h-3.5 inline mr-1" />Optional / Minimal</td>
               </tr>
               <tr>
-                <td className="py-2.5 pr-3 font-medium">Zero Ads &amp; Free Access</td>
-                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-1"><Check className="w-3.5 h-3.5 inline" /> 100% Free</td>
-                <td className="py-2.5 px-2 text-neutral-700 dark:text-neutral-300">Free</td>
-                <td className="py-2.5 pl-2 text-neutral-500">Ad-supported</td>
+                <td className="py-2.5 pr-3 font-medium">Offline PWA &amp; Zero Ads</td>
+                <td className="py-2.5 px-2 font-semibold text-neutral-900 dark:text-neutral-100"><Check className="w-3.5 h-3.5 inline mr-1" />100% Free &amp; Ad-Free</td>
+                <td className="py-2.5 px-2 text-neutral-500">Often ad-supported</td>
               </tr>
             </tbody>
           </table>
@@ -376,67 +369,58 @@ export default function SeoContentSection() {
         <div className="flex items-center gap-2 mb-3">
           <BookCheck className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
           <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
-            How to Reach 100+ WPM on Typlix
+            How to Master Touch Typing and Reach 100+ WPM on Typlix
           </h3>
         </div>
         <ol className="space-y-2.5 text-xs text-neutral-600 dark:text-neutral-400">
           <li className="flex items-start gap-2">
             <span className="font-bold text-neutral-900 dark:text-neutral-100 shrink-0">1.</span>
-            <span><strong>Master the Home Row:</strong> Anchor left hand on <code className="px-1 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">ASDF</code> and right hand on <code className="px-1 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">JKL;</code> with index fingers on the tactile bumps of F and J.</span>
+            <span><strong>Master the Home Row:</strong> Anchor your left hand on <code className="px-1 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">ASDF</code> and right hand on <code className="px-1 py-0.5 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">JKL;</code> with index fingers resting on the tactile bumps of F and J.</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="font-bold text-neutral-900 dark:text-neutral-100 shrink-0">2.</span>
-            <span><strong>Never Look at the Keys:</strong> Rely solely on muscle memory. Typlix’s on-screen finger guides show the exact finger to press for every character.</span>
+            <span><strong>Follow On-Screen Finger Guides:</strong> Rely on Typlix’s virtual keyboard finger hints instead of looking down at your physical keyboard.</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="font-bold text-neutral-900 dark:text-neutral-100 shrink-0">3.</span>
-            <span><strong>Complete the 50 Lessons:</strong> Advance through home row, top row, bottom row, numbers, and symbol drills sequentially.</span>
+            <span><strong>Complete the 50 Lessons:</strong> Progress systematically from Home Row drills through Top Row, Bottom Row, Sentences, Numbers &amp; Symbols, and Speed Pro mastery.</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="font-bold text-neutral-900 dark:text-neutral-100 shrink-0">4.</span>
-            <span><strong>Enable Mechanical Audio:</strong> Tactile audio feedback reinforces keystroke cadence and rhythm.</span>
+            <span><strong>Enable Mechanical Audio:</strong> Turn on synthesized Cherry MX, Creamy Thock, or Typewriter keystroke audio to strengthen cadence and timing.</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="font-bold text-neutral-900 dark:text-neutral-100 shrink-0">5.</span>
-            <span><strong>Daily 60-Second Timed Tests:</strong> Dedicate 10 minutes daily to test Net WPM and maintain over 98% accuracy.</span>
+            <span><strong>Take Daily 60-Second Timed Tests:</strong> Benchmark your Net WPM daily in Timed Speed Test or Developer Code mode while keeping accuracy above 95% to 98%.</span>
           </li>
         </ol>
       </div>
 
-      {/* ── Frequently Asked Questions (FAQ) with Schema Compatibility ── */}
+      {/* ── Frequently Asked Questions (Native <details> keeps all answers crawlable in DOM for Google & AI) ── */}
       <div className="space-y-3">
         <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-4">
           Frequently Asked Questions
         </h3>
-        {FAQS.map((faq, index) => {
-          const isOpen = openFaqIndex === index;
-          return (
-            <div
-              key={faq.question}
-              className="border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden transition-all bg-neutral-50/50 dark:bg-neutral-900/30"
-            >
-              <button
-                type="button"
-                onClick={() => toggleFaq(index)}
-                aria-expanded={isOpen}
-                className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left font-medium text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100/70 dark:hover:bg-neutral-800/40 transition-colors cursor-pointer"
-              >
-                <span className="pr-2">{faq.question}</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-              {isOpen && (
-                <div className="px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/60">
-                  {faq.answer}
-                </div>
-              )}
+        {FAQS.map((faq) => (
+          <details
+            key={faq.question}
+            className="group border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden transition-all bg-neutral-50/50 dark:bg-neutral-900/30"
+          >
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full flex items-center justify-between p-3.5 sm:p-4 text-left font-medium text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100/70 dark:hover:bg-neutral-800/40 transition-colors cursor-pointer select-none">
+              <span className="pr-2">{faq.question}</span>
+              <ChevronDown
+                className="w-4 h-4 text-neutral-500 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-1 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/60">
+              {faq.answer}
             </div>
-          );
-        })}
+          </details>
+        ))}
       </div>
 
-      {/* ── Attractive Centered About Developer Callout ── */}
+      {/* ── About Developer Callout ── */}
       <div className="pt-6 sm:pt-7 pb-1 flex flex-col items-center justify-center text-center px-2 sm:px-0">
         <Link
           to="/about"

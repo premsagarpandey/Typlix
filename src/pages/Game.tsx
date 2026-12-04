@@ -371,6 +371,9 @@ export default function Game() {
 
   return (
     <div className="w-full h-full flex flex-col md:flex-row gap-2 sm:gap-3 items-stretch overflow-hidden">
+      <h1 className="sr-only">
+        Typlix Typing Practice Arena — 50 Touch Typing Lessons, Timed Speed Test &amp; Code Mode
+      </h1>
       {/* ═══════════════════ LEFT SIDEBAR ═══════════════════ */}
       {isSidebarOpen && (
         <GameSidebar

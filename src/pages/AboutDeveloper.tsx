@@ -160,7 +160,7 @@ export default function AboutDeveloper() {
               Zero Latency Audio
             </h3>
             <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Synthesized mechanical switch audio (Cherry MX Blue, Brown, Red, Thock) engineered with Web Audio API.
+              Synthesized mechanical switch audio (Cherry MX Blue, Red, Brown, Creamy Thock, Typewriter) engineered with Web Audio API.
             </p>
           </div>
 

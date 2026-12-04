@@ -110,17 +110,17 @@
   "screenshots": [
     {
       "src": "/tutorial-image.jpg",
-      "sizes": "1280x720",
+      "sizes": "1264x848",
       "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "Typlix Touch Typing Arena and 50 Lessons"
+      "label": "Typlix Touch Typing Home Row Guide and 50 Lessons"
     },
     {
       "src": "/logo.png",
-      "sizes": "1200x630",
+      "sizes": "1254x1254",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Typlix Official Typing Speed Game Platform"
+      "label": "Typlix Typing Speed Game Platform"
     }
   ],
   "categories": [

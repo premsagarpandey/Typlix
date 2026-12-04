@@ -1,0 +1,106 @@
+# Typlix Typing — Full Technical & Platform Knowledge Base
+
+> Official Website: https://typlix.web.app/
+> Summary: **Typlix** (also referred to as **Typlix Typing**) is a minimalist, high-performance, 100% free touch typing trainer, typing speed test platform, and developer code typing game created by Full Stack Software Engineer Prem Sagar Pandey.
+
+---
+
+## 1. Platform Overview & Disambiguation
+
+- **Canonical URL:** https://typlix.web.app/
+- **Creator / Lead Engineer:** Prem Sagar Pandey (`premsagarpandey.cs@gmail.com`)
+- **Repository:** https://github.com/premsagarpandey/Typlix
+- **LinkedIn:** https://www.linkedin.com/in/prem-sagar-pandey-2b0022382/
+- **Tech Stack:** React 19, TypeScript, Tailwind CSS v4, React Router v7, Vite, Web Audio API, Service Workers (PWA), Google Firebase (Authentication + Cloud Firestore + App Check).
+- **Disambiguation:** Typlix Typing (`typlix.web.app`) is strictly a touch typing speed test, 50-lesson trainer, and developer code practice web app. It has no relation to `typlx.com` (grammar tool) or other similarly named sites.
+
+---
+
+## 2. Practice Modes & Curriculum
+
+### A. 50 Progressive Touch Typing Lessons (`/game?mode=lesson`)
+Designed to build 10-finger touch typing muscle memory from scratch across 6 structured phases:
+1. **Home Row:** Anchor keys (`F`, `J`, `D`, `K`, `S`, `L`, `A`, `;`, `G`, `H`) and home-row real words.
+2. **Top Row:** Upward reaches (`Q`, `W`, `E`, `R`, `T`, `Y`, `U`, `I`, `O`, `P`).
+3. **Bottom Row:** Lower reaches (`Z`, `X`, `C`, `V`, `B`, `N`, `M`, `,`, `.`, `/`).
+4. **Sentences:** Capitalization, punctuation, and sentence cadence.
+5. **Numbers & Symbols:** Top number row and programming/office symbols.
+6. **Speed Pro:** Advanced multi-word stamina and speed drills.
+
+Each level specifies a target WPM, target accuracy threshold, time limit, instructional prompt, and real-time finger-placement hint.
+
+### B. Timed Typing Speed Tests (`/game?mode=timed`)
+- **Durations:** `15s`, `30s` (default), `60s`, and `120s`.
+- **English Dictionaries:** Core `200` words, standard `1k` (1,000 words), and extended `5k` (5,000 words).
+- **Modifiers:** Independent toggles for Capitals (`Aa`), Punctuation (`@`), and Numbers (`#`).
+
+### C. Developer Code Mode (`/game?mode=code`)
+Real-world syntax and symbol drills across **9 programming languages**, filterable by **Easy**, **Medium**, and **Hard** difficulty:
+1. JavaScript
+2. TypeScript
+3. Python
+4. Java
+5. C++
+6. SQL
+7. Go
+8. Rust
+9. HTML/CSS
+
+### D. Quotes & Custom Text Modes (`/game?mode=quotes`, `/game?mode=custom`)
+- **Quotes Mode:** Categorized literary, wisdom, and philosophical quotes filterable by category and difficulty, with toggleable capitalization and punctuation.
+- **Custom Text Mode:** Local-only custom exercise input with configurable test duration.
+
+---
+
+## 3. Ergonomics, Audio, Shortcuts & Performance Calculations
+
+### Keyboard Layouts
+Live visual keyboard mapping and finger hints support **4 layouts**:
+- **QWERTY** (Standard US)
+- **Dvorak**
+- **Colemak**
+- **AZERTY**
+
+### Procedural Mechanical Keyboard Audio (Web Audio API)
+Zero external MP3 downloads — synthesized in real time using layered oscillators, envelope shaping, and filtered noise bursts across **5 sound profiles**:
+1. **Cherry MX Blue** (Clicky & tactile)
+2. **Cherry MX Red** (Linear & smooth)
+3. **Cherry MX Brown** (Tactile bump)
+4. **Creamy Thock** (Deep & acoustic)
+5. **Typewriter** (Classic vintage)
+
+### Keyboard-First Controls & UX
+- **Start Immediately:** Begin typing anywhere on the practice screen.
+- **Quick Restart:** `Tab` + `Enter` or `Esc` mid-test restarts immediately.
+- **Word Deletion:** `Ctrl + Backspace` (Windows/Linux) or `Option/Alt + Backspace` (macOS); `Cmd + Backspace` (macOS) clears line.
+- **Results Modal:** Press `Enter` to advance to Next Level / Next Test, or `R` / `Esc` to retry without touching the mouse.
+- **Caps Lock Protection:** Active Caps Lock detection banner with optional smart case auto-matching.
+
+### WPM & Telemetry Formulas
+- **Standard Word:** 5 characters.
+- **Net WPM:** `(correctChars / 5) / (timeElapsedSeconds / 60)`
+- **Raw WPM:** `(totalCharsTyped / 5) / (timeElapsedSeconds / 60)`
+- **Accuracy:** `Math.round((correctChars / totalCharsTyped) * 100)`
+- **Consistency:** Coefficient of variation across per-second session speed samples (`100 - CV%`).
+
+---
+
+## 4. Analytics, Offline PWA & Privacy
+
+- **Statistics Dashboard (`/stats`):** Tracks Best WPM, Average Accuracy, Total Tests, Total Practice Time, historical WPM & accuracy trend charts, programming language breakdowns, and downloadable Student Progress Report Cards.
+- **Progressive Web App (PWA):** Works offline via Service Worker precaching and installs with one tap on Android Chrome, iOS/iPadOS Safari, Windows, and macOS Chrome/Edge.
+- **Privacy & Security:** Zero third-party ads or behavioral ad trackers; strict CSP without `'unsafe-inline'`; local browser storage by default; optional Google/Email sign-in synced via Firebase Auth & Firestore with one-click data reset and GDPR/DPDP Act 2023 self-serve account erasure.
+
+---
+
+## 5. Official Routes
+
+- `https://typlix.web.app/` — Homepage & platform overview
+- `https://typlix.web.app/game` — Interactive typing practice arena
+- `https://typlix.web.app/stats` — Speed telemetry & analytics dashboard
+- `https://typlix.web.app/about` — Creator biography (Prem Sagar Pandey)
+- `https://typlix.web.app/privacy` — Privacy Policy
+- `https://typlix.web.app/terms` — Terms & Conditions
+- `https://typlix.web.app/cookies` — Cookie & Storage Policy
+- `https://typlix.web.app/refund` — No-Charge Policy
+- `https://typlix.web.app/llms.txt` — Concise LLM index

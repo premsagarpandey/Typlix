@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import AppBottomNav from './components/layout/AppBottomNav';
 import Home from './pages/Home';
@@ -22,6 +22,7 @@ import Stats from './pages/Stats';
 import Settings from './pages/Settings';
 import Profile from './pages/Profile';
 import AboutDeveloper from './pages/AboutDeveloper';
+import NotFound from './pages/NotFound';
 
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
@@ -36,7 +37,27 @@ function PageFallback() {
   );
 }
 
-function AppLayout() {
+function DefaultAppRoutes() {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/game" element={<Game />} />
+        <Route path="/stats" element={<Stats />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/about" element={<AboutDeveloper />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/cookies" element={<CookiesPolicy />} />
+        <Route path="/refund" element={<RefundPolicy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+function AppLayout({ ssrRoutes }: { ssrRoutes?: ReactNode }) {
   const location = useLocation();
   const isGamePage = location.pathname === '/game';
   const isMobile = useIsMobile();
@@ -117,21 +138,7 @@ function AppLayout() {
         }`}
       >
         <div key={location.pathname} className={`w-full ${isGamePage ? 'h-full overflow-hidden' : 'min-h-full animate-fade-in'}`}>
-          <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/game" element={<Game />} />
-              <Route path="/stats" element={<Stats />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/about" element={<AboutDeveloper />} />
-              <Route path="/privacy" element={<PrivacyPolicy />} />
-              <Route path="/terms" element={<TermsOfService />} />
-              <Route path="/cookies" element={<CookiesPolicy />} />
-              <Route path="/refund" element={<RefundPolicy />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+          {ssrRoutes ?? <DefaultAppRoutes />}
         </div>
       </main>
 
@@ -161,7 +168,7 @@ function AppLayout() {
                   Settings
                 </Link>
                 <span>·</span>
-                <span className="font-mono text-neutral-400 dark:text-neutral-500">Typlix v2.2</span>
+                <span className="font-mono text-neutral-400 dark:text-neutral-500">Typlix v2.3</span>
               </div>
             </footer>
           )
@@ -218,7 +225,7 @@ function AppLayout() {
                 </button>
               </div>
               <div className="text-[11px] text-neutral-600 dark:text-neutral-400 text-center sm:text-right">
-                All images & media © {new Date().getFullYear()} Typlix.
+                All images &amp; media © {new Date().getFullYear()} Typlix.
               </div>
             </div>
           </footer>
@@ -231,18 +238,24 @@ function AppLayout() {
   );
 }
 
-export default function App() {
+export function AppShell({ ssrRoutes }: { ssrRoutes?: ReactNode }) {
   return (
     <ErrorBoundary>
       <AuthProvider>
         <ThemeProvider>
           <PwaInstallProvider>
-            <Router>
-              <AppLayout />
-            </Router>
+            <AppLayout ssrRoutes={ssrRoutes} />
           </PwaInstallProvider>
         </ThemeProvider>
       </AuthProvider>
     </ErrorBoundary>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppShell />
+    </Router>
   );
 }

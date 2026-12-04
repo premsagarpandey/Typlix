@@ -162,7 +162,7 @@ export default function PrivacyPolicy() {
             <li><strong>Client-Side Local Avatars:</strong> All user profile avatars are generated client-side using SVG/CSS initials without transmitting names or emails to external avatar APIs.</li>
             <li><strong>Global Privacy Control (GPC) & DNT:</strong> We actively check for and enforce browser-level GPC (`navigator.globalPrivacyControl`) and Do Not Track headers.</li>
             <li><strong>Google Fonts CDN:</strong> Typography (Inter and JetBrains Mono) is delivered via Google's edge font CDN without cookies or behavioral profiling, with strict `nosniff` and subresource integrity.</li>
-            <li><strong>Edge Hosting (Netlify / Global CDN):</strong> For fast, edge-cached SSL content delivery with strict Content Security Policy (CSP).</li>
+            <li><strong>Edge Hosting (Firebase Hosting / Google Cloud CDN):</strong> For fast, edge-cached HTTPS content delivery with strict Content Security Policy (CSP).</li>
           </ul>
         </section>
 

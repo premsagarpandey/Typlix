@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export default function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
 
   // 1. Immediately reset scroll synchronously before paint (prevents visual jump)
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     // Disable browser automatic scroll restoration to avoid middle/bottom restore
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';

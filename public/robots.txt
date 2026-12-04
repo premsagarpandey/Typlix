@@ -1,5 +1,6 @@
-# Robots.txt for Typlix (Touch Typing Trainer & Online Typing Game)
+# Robots.txt for Typlix Typing (Touch Typing Trainer & Speed Test Game)
 # Official Website: https://typlix.web.app/
+# AI Knowledge Base: https://typlix.web.app/llms.txt
 
 User-agent: *
 Allow: /
@@ -9,28 +10,77 @@ Disallow: /settings
 # Major Search Engine Crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /profile
+Disallow: /settings
 
 User-agent: Googlebot-Image
 Allow: /
-Allow: /favicon.ico
-Allow: /logo.png
-Allow: /favicon*.png
-Allow: /apple-touch-icon.png
-Allow: /favicon.svg
 
 User-agent: Bingbot
 Allow: /
+Disallow: /profile
+Disallow: /settings
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /profile
+Disallow: /settings
+
+User-agent: Applebot
+Allow: /
+Disallow: /profile
+Disallow: /settings
 
 User-agent: Slurp
 Allow: /
 
-User-agent: DuckDuckBot
+User-agent: YandexBot
 Allow: /
 
 User-agent: Baiduspider
 Allow: /
 
-User-agent: YandexBot
+# AI Search & LLM Crawlers (Explicitly Welcomed for AI Mode, Search & Answers)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 # Social Media Preview Bots
@@ -46,6 +96,5 @@ Allow: /
 User-agent: Pinterestbot
 Allow: /
 
-# Sitemaps & Host Information
+# Sitemap
 Sitemap: https://typlix.web.app/sitemap.xml
-Host: https://typlix.web.app

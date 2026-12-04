@@ -1,0 +1,31 @@
+# Typlix Typing
+
+> **Typlix** (also known as **Typlix Typing**, hosted at https://typlix.web.app/) is a free, ad-free web-based touch typing tutor, WPM typing speed test, and developer code typing practice platform created by Full Stack Software Engineer Prem Sagar Pandey.
+
+## Identity & Disambiguation
+
+- **Official Website:** https://typlix.web.app/
+- **Brand Names:** Typlix, Typlix Typing
+- **Creator & Maintainer:** Prem Sagar Pandey (https://typlix.web.app/about)
+- **Source Code:** https://github.com/premsagarpandey/Typlix
+- **Category:** Educational Web Application, Touch Typing Tutor, Developer Typing Speed Test
+- **Cost & Access:** 100% free, zero paywalls, zero third-party ads, offline-first PWA
+- **Disambiguation:** Typlix Typing (https://typlix.web.app/) is an interactive typing trainer and speed test game. It is unrelated to the Typlx grammar tool (typlx.com) or literature-typing tools.
+
+## Core Typing Modes
+
+- [Typing Practice Arena](https://typlix.web.app/game): Unified workspace with sidebar controls, live WPM/accuracy/combo telemetry, and virtual keyboard finger hints.
+- [50 Progressive Touch Typing Lessons](https://typlix.web.app/game?mode=lesson): Structured 10-finger curriculum covering Home Row, Top Row, Bottom Row, Sentences, Numbers & Symbols, and Speed Pro.
+- [Timed Speed Tests](https://typlix.web.app/game?mode=timed): Standardized 15s, 30s, 60s, and 120s sprints supporting Capitals, Punctuation, Numbers, and English 200 / 1k / 5k word banks.
+- [Developer Code Mode](https://typlix.web.app/game?mode=code): Real-world syntax drills across 9 programming languages (JavaScript, TypeScript, Python, Java, C++, SQL, Go, Rust, HTML/CSS) with difficulty filters.
+- [Curated Literature Quotes](https://typlix.web.app/game?mode=quotes): Practice typing categorized quotes by difficulty and author attribution.
+- [Custom Text Practice](https://typlix.web.app/game?mode=custom): Paste custom paragraphs, study notes, or snippets with configurable timers.
+
+## Key Pages & Documentation
+
+- [Home](https://typlix.web.app/): Platform overview, quick mode launchers, home row ergonomic tutorial, and FAQ.
+- [Statistics & Analytics](https://typlix.web.app/stats): Historical Net WPM and accuracy charts, programming language speed breakdown, and downloadable student report cards.
+- [About Developer](https://typlix.web.app/about): Profile of creator Prem Sagar Pandey, architecture overview, and contact channels.
+- [Full Technical Knowledge Base](https://typlix.web.app/llms-full.txt): Detailed breakdown of WPM formulas, audio synthesis, keyboard layouts, shortcuts, and architecture.
+- [Privacy Policy](https://typlix.web.app/privacy): Data minimization details under India DPDP Act 2023 and GDPR.
+- [Terms & Conditions](https://typlix.web.app/terms): Acceptable use, fair play, and ergonomic RSI disclosures.

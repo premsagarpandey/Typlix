@@ -50,12 +50,12 @@ export default function Home() {
   return (
     <div className="flex flex-col items-center justify-center text-center max-w-2xl mx-auto pt-8 sm:pt-16 pb-4 sm:pb-6 animate-fade-in px-1 sm:px-0">
       <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 mb-3 sm:mb-4 leading-tight">
-        {isInstalled ? 'Typlix Typing Game' : 'Typlix Typing: Modern Typing Speed Test & Practice Game'}
+        {isInstalled ? 'Typlix Typing Game' : 'Typlix Typing: Free Touch Typing Speed Test & Code Game'}
       </h1>
       <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-lg mb-6 sm:mb-10 max-w-xl leading-relaxed px-1 sm:px-0">
         {isInstalled
           ? 'Boost your typing speed with precision timed tests, practice famous literature quotes, and master developer code syntax.'
-          : 'Welcome to Typlix Typing — accelerate your typing speed with 50 progressive touch typing lessons, developer code typing, and precision speed tests. Also searched as Typelix Typing — 100% free with real-time WPM metrics.'}
+          : 'Typlix (Typlix Typing) is a free, ad-free touch typing trainer and WPM speed test game featuring 50 progressive lessons, quotes, custom text, and developer code practice across 9 languages.'}
       </p>
 
       {/* ─── Mobile View (< sm): Differentiated App vs Website Experience ─── */}
